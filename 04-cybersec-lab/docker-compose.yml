@@ -1,0 +1,26 @@
+services:
+  # 1. DVWA (Damn Vulnerable Web App)
+  # Usuario: admin / password
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: dvwa_lab
+    restart: always
+    ports:
+      - "8082:80"
+    networks:
+      - hacking-net
+
+  # 2. OWASP Juice Shop
+  # Tienda moderna extremadamente vulnerable
+  juice-shop:
+    image: bkimminich/juice-shop
+    container_name: juiceshop_lab
+    restart: always
+    ports:
+      - "3001:3000" # Mapeamos al 3001 para no chocar con Grafana (3000)
+    networks:
+      - hacking-net
+
+networks:
+  hacking-net:
+    driver: bridge

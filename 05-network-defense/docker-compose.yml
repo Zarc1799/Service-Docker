@@ -1,0 +1,20 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome
+    container_name: adguardhome
+    restart: unless-stopped
+    # Mapeo de puertos crítico para DNS y Web UI
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8083:80/tcp" # Panel de Admin (movido al 8083)
+      - "3002:3000/tcp" # Setup inicial (movido al 3002)
+    volumes:
+      - ./workdir:/opt/adguardhome/work
+      - ./confdir:/opt/adguardhome/conf
+    networks:
+      - defense-net
+
+networks:
+  defense-net:
+    driver: bridge
